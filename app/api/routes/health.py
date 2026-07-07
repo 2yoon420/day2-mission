@@ -16,7 +16,8 @@ async def health_check(request: Request) -> dict:
     Docker HEALTHCHECK, docker-compose, CD 파이프라인에서 호출합니다.
     """
     return {
-        "status": "ok",
+        "status": "healthy",
         "timestamp": datetime.now(UTC).isoformat(),
+        "service": "lumi-agent",
         "version": request.app.version,
     }
